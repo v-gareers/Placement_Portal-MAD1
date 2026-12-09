@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GetInPlaced | Student Dashboard</title>
+
+  <script src="https://unpkg.com/feather-icons"></script>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    /* Pushes content down so it's not hidden under the fixed navbar */
+    body { padding-top: 70px; background-color: #f8f9fa; font-size: 1rem;}
+  </style>
+</head>
+
+<body>
+
+  <nav class="navbar navbar-expand-md navbar-dark fixed-top bg-dark shadow-sm">
+
+    
+    <div class="container-fluid">
+        
+      <a class="navbar-brand ps-3 text-uppercase" href="#">Welcome, {{ sname }} </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      
+      <div class="dropdown">
+        <a class="btn btn-primary dropdown-toggle rounded-pill px-4" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            
+        </a>
+        
+
+        <ul class="dropdown-menu dropdown-menu-lg-end">
+            <li><a class="dropdown-item" href="/applicationhistory/{{stdid}}"> History</a></li>
+            <li><a class="dropdown-item" href="/view_profile/{{ stdid }}">  View Profile</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item text-danger" href="/index"><span data-feather="log-out"></span>Logout</a></li>
+        </ul>
+</div>
+    </div>
+  </nav>
+
+  <main role="main" class="container-fluid px-md-4">
+    <!-- <div class="d-flex justify-content-between align-items-center pb-2 mb-3 border-bottom">
+      <h1 class="h1">Dashboard</h1>
+    </div> -->
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h1 class="text-center">Organisiations</h1></br>
+      
+    </div>
+
+
+    <div class="table-responsive">
+      <table class="table table-striped table-sm align-middle">
+        <thead>
+          <tr>
+
+            <th class="text-center">Company</th>           
+            <!-- <th>Drive Name</th>
+            <th>Job Title</th> -->
+            <th></th>
+
+          </tr>
+        </thead>
+        <tbody>
+          {% for drive in cname %}
+          <tr>
+            
+            <td class="text-center text-uppercase "><strong>{{ drive['name'] }}</strong></td>
+
+            <td class="text-center ">
+              <a href="/view_company/{{ drive['name'] }}" class="btn btn-sm btn-outline-primary p-1">
+                <span data-feather="eye"></span> View Details
+              </a>
+            </td>
+          </tr>
+          {% endfor %}
+
+          {% if not cname %}
+          <tr>
+            <td colspan="2" class="text-center text-muted py-3">No companies registered.</td>
+          </tr>
+          {% endif %}
+        </tbody>
+      </table>
+    </div>
+
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h2 class="mb-0">Applied Drives</h2>
+    </div>
+    <div class="table-responsive mt-4">
+      <table class="table table-striped table-sm align-middle">
+        <thead>
+          <tr>
+            
+            <th>Sr no.</th>
+            <th>Drive name</th>
+            <th>Company</th>
+            
+            <th></th>
+            
+          </tr>
+        </thead>
+        <tbody>
+          {% for company in applieddrives %}
+          <tr>
+            <td>{{ loop.index }}</td>
+            <td>{{ company['drivename'] }}</td>
+            <td>{{ company['jobtitle'] }}</td>
+            
+            
+
+            <!-- <td class="text-center">
+    
+              <button class="btn btn-primary  p-1 px-3">
+                 View details
+              </button>
+            </td> -->
+          </tr>
+          {% endfor %}
+          {% if not applieddrives %}
+          <tr>
+            <td colspan="4" class="text-center text-muted py-3">No applied drives.</td>
+          </tr>
+          {% endif %}
+        </tbody>
+      </table>
+    </div>
+
+
+
+
+  </main>
+
+  <script>
+  feather.replace();
+</script>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script></body>
+
+</html>

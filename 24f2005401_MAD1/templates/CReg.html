@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>Company Registration - Placement Portal</title>
+  <script src="https://unpkg.com/feather-icons"></script>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+
+  <style>
+    /* This replaces your missing form-validation.css */
+    .container { max-width: 960px; }
+    .lh-condensed { line-height: 1.25; }
+    .body{font-size: 1rem;}
+  </style>
+</head>
+
+
+<body class="bg-light">
+
+  <div class="container">
+    <div class="py-5 text-center">
+
+      <h1>Company Registration form</h1></br>
+      <p class="lead">Below is the form for Company registration for Placement Portal. </br>A company can
+        login
+        only after getting approval from the admin.</p>
+    </div>
+
+    <!-- <div class="row">
+      <div class="col-md-4 order-md-2 mb-4">
+        <h4 class="d-flex justify-content-between align-items-center mb-3">
+          <span class="text-muted">Your cart</span>
+          <span class="badge badge-secondary badge-pill">3</span>
+        </h4>
+        <ul class="list-group mb-3">
+          <li class="list-group-item d-flex justify-content-between lh-condensed">
+            <div>
+              <h6 class="my-0">Product name</h6>
+              <small class="text-muted">Brief description</small>
+            </div>
+            <span class="text-muted">$12</span>
+          </li>
+          <li class="list-group-item d-flex justify-content-between lh-condensed">
+            <div>
+              <h6 class="my-0">Second product</h6>
+              <small class="text-muted">Brief description</small>
+            </div>
+            <span class="text-muted">$8</span>
+          </li>
+          <li class="list-group-item d-flex justify-content-between lh-condensed">
+            <div>
+              <h6 class="my-0">Third item</h6>
+              <small class="text-muted">Brief description</small>
+            </div>
+            <span class="text-muted">$5</span>
+          </li>
+          <li class="list-group-item d-flex justify-content-between bg-light">
+            <div class="text-success">
+              <h6 class="my-0">Promo code</h6>
+              <small>EXAMPLECODE</small>
+            </div>
+            <span class="text-success">-$5</span>
+          </li>
+          <li class="list-group-item d-flex justify-content-between">
+            <span>Total (USD)</span>
+            <strong>$20</strong>
+          </li>
+        </ul>
+
+        <form class="card p-2">
+          <div class="input-group">
+            <input type="text" class="form-control" placeholder="Promo code">
+            <div class="input-group-append">
+              <button type="submit" class="btn btn-secondary">Redeem</button>
+            </div>
+          </div>
+        </form>
+      </div> -->
+    <div class="form-container">
+      <!-- <h4 class="mb-3 text-center">Company Details</h4> -->
+
+
+              {% with messages = get_flashed_messages(with_categories=true) %}
+          {% if messages %}
+            {% for category, message in messages %}
+              <div class="alert alert-{{ category }}">{{ message }}</div>
+            {% endfor %}
+          {% endif %}
+        {% endwith %}
+
+      <form action="/companyregistration" method="POST">
+
+
+
+        <div class="mb-3">
+          <label for="CompanyName">Company name:</label>
+          <input type="text" name="cname" class="form-control" id=" :" placeholder=" " value=""
+            required>
+        </div>
+
+
+        <div class="mb-3">
+          <label for="email">Email </label>
+          <input type="email" name="email" class="form-control" id="email" placeholder="" required>
+        </div>
+
+        <div class="mb-3">
+          <label for="address">HR Contact</label>
+          <input type="text" name="hrcontact" class="form-control" id="address" placeholder="  " required>
+        </div>
+
+        <div class="mb-3">
+          <label for="address">Website</label>
+          <input type="text" name="website" class="form-control" id="address" placeholder="  " required>
+        </div>
+
+        <div class="mb-3">
+          <label for="address">Address</label>
+          <input type="text" name="address" class="form-control" id="address" placeholder="  " required>
+        </div>
+
+        <div class="row">
+          <div class="col-md-5 mb-3">
+            <label for="country">Country</label>
+            <input type="text" name="country" class="form-control" id="country" placeholder="" required>
+            <div class="invalid-feedback">
+              Please select a valid country.
+            </div>
+          </div>
+          <div class="col-md-4 mb-3">
+            <label for="state">State</label>
+            <input type="text" name="state" class="form-control" id="state" placeholder="" required>
+            <div class="invalid-feedback">
+              Please provide a valid state.
+            </div>
+          </div>
+          <div class="col-md-3 mb-3">
+            <label for="zip">Pin Code</label>
+            <input type="text" name="pincode" class="form-control" id="zip" placeholder="" required>
+            <div class="invalid-feedback">
+              Zip code required.
+            </div>
+          </div>
+        </div>
+        <hr class="mb-4">
+
+        <div class="mb-3">
+          <label for="username">Username</label>
+          <div class="input-group">
+            <input type="text" name="username" class="form-control" id="username" placeholder="" required>
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label for="password">Password</label>
+          <div class="input-group">
+            <input type="password" name="password" class="form-control" id="Password" placeholder="" required>
+          </div>
+        </div>
+
+        <hr class="mb-4">
+
+
+        <button class="btn btn-primary btn-lg btn-block" type="submit">Submit</button></br>
+
+        <div class="text-center">
+        <p>  Already have an account?
+       <a href="/index">Login</a></p>
+        </div>
+        </form>
+    </div>
+
+
+     
+      
+    
+     
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+  $(document).ready(function() {
+    window.setTimeout(function() {
+      $(".alert-success").fadeTo(500, 0).slideUp(500, function(){
+          $(this).remove(); 
+      });
+    }, 3000);
+  });
+</script>
+
+ <script>
+  feather.replace();
+</script>
+  
+
+
+
+
+</body>
+
+</html>

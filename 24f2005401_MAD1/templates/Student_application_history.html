@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GetInPlaced | Student Application History</title>
+
+  <script src="https://unpkg.com/feather-icons"></script>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    /* Pushes content down so it's not hidden under the fixed navbar */
+    body { padding-top: 70px; background-color: #f8f9fa; font-size: 1rem;}
+  </style>
+</head>
+
+<body>
+
+  <nav class="navbar navbar-expand-md navbar-dark fixed-top bg-dark shadow-sm">
+
+    
+    <div class="container-fluid">
+        
+      <a class="navbar-brand ps-3 text-uppercase" href="#">Welcome, {{ stud['name'] }} </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      
+      <div class="dropdown">
+        <a class="btn btn-primary dropdown-toggle rounded-pill px-4" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            
+        </a>
+        
+
+        <ul class="dropdown-menu dropdown-menu-lg-end">
+            <li><a class="dropdown-item" href="/applicationhistory/{{stdid}}"> History</a></li>
+            <li><a class="dropdown-item" href="/view_profile/{{ stdid }}">  View Profile</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item text-danger" href="/index"><span data-feather="log-out"></span>Logout</a></li>
+        </ul>
+</div>
+    </div>
+  </nav>
+
+    <main role="main" class="container-fluid px-md-4">
+    <!-- <div class="d-flex justify-content-between align-items-center pb-2 mb-3 border-bottom">
+      <h1 class="h1">Dashboard</h1>
+    </div> -->
+
+    <div class="d-flex flex-column align-items-auto  mb-4 mt-4">
+    
+    <h1 class="fw-bold mb-3 text-uppercase"><u>Student Application History</u></h1></br>
+
+    <p class="fs-5 text-muted shadow-sm p-3 bg-light rounded" style="line-height: 1.8; max-width: 8000px;">
+        Name: {{stud['name'] | upper}}</br>
+        Department: {{stud['department']}}</br>
+       
+    </p>
+    
+</div>
+
+
+    
+
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h2 class="mb-0">Application History</h2>
+    </div>
+    <div class="table-responsive mt-4">
+      <table class="table table-striped table-sm align-middle">
+        <thead>
+          <tr>
+            
+            <th>Sr no.</th>
+            <th>Company name</th>
+            
+            <th>Job Title</th>
+            <th>Mode of Interview</th>
+            <th>Status</th>
+            <th>Remark</th>
+            
+            <th></th>
+            
+          </tr>
+        </thead>
+        <tbody>
+          {% for drive in apphist %}
+          <tr>
+            <td>{{ loop.index }}</td>
+            <td>{{ drive['cname'] }}</td>
+            
+            <td>{{ drive['jobtitle'] }}</td>
+            <td >{{ drive['Mode'] }}</td>
+            <td>{{ drive['astatus'] }}</td>
+            <td>{{ drive['Remark'] | default('Not Provided', true) }}</td>
+            
+          </tr>
+          {% endfor %}
+          {% if not apphist %}
+          <tr>
+            <td colspan="6" class="text-center text-muted py-3">No live drives.</td>
+          </tr>
+          {% endif %}
+        </tbody>
+      </table>
+    </div>
+</br><a href="/student_dashboard" class="btn btn-primary ">Back</a>
+
+
+
+
+  </main>
+
+  <script>
+  feather.replace();
+</script>
+
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+</body>
+
+</html>

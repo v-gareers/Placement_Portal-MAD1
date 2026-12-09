@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Dashboard | Placement Portal</title>
+    <link href="{{ url_for('static', filename='css/bootstrap.min.css') }}" rel="stylesheet">
+    <style>.body{font-size: 1rem;}</style>
+</head>
+<body class="bg-light">
+    <div class="container mt-5">
+        <div class="card shadow p-4 text-center">
+            <h1 class="text-primary">Welcome, {{ name }}!</h1>
+            <p class="lead">You are logged in as a <strong>{{ role }}</strong>.</p>
+            <hr>
+
+            {% if role == 'Student' %}
+                <h3>Your Career Path</h3>
+                <p>Browse the latest job openings and track your applications.</p>
+                <button class="btn btn-outline-primary">View Job Listings</button>
+            {% elif role == 'Company' %}
+                <h3>Recruitment Hub</h3>
+                <p>Post new job descriptions and review student profiles.</p>
+                <button class="btn btn-outline-success">Post a Job</button>
+            {% endif %}
+
+            <div class="mt-4">
+                <a href="{{ url_for('hello_world') }}" class="btn btn-danger">Logout</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
